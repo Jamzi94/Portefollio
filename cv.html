@@ -1,0 +1,3595 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Ultra Modulable | Alexandre Gomes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #10b981;
+            --biotech: #6a0dad;
+            --finance: #d4af37;
+            --bg: #f8fafc;
+            --bg-card: rgba(255, 255, 255, 0.92);
+            --muted: #64748b;
+            --border: rgba(226, 232, 240, 0.5);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            --font-heading: 'Montserrat', 'Inter', sans-serif;
+            --background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920');
+        }
+
+        .dark-theme {
+            --primary: #e2e8f0;
+            --accent: #34d399;
+            --biotech: #9f7aea;
+            --finance: #fbbf24;
+            --bg: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.9);
+            --muted: #94a3b8;
+            --border: rgba(51, 65, 85, 0.5);
+            --glass-bg: rgba(15, 23, 42, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--primary);
+            background: var(--bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background 0.5s ease, color 0.3s ease;
+            position: relative;
+            background-image: var(--background-image);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.7) 100%);
+            z-index: -1;
+            transition: background 0.5s ease;
+        }
+
+        body.dark-theme::before {
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(15, 23, 42, 0.8) 100%);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--accent);
+            color: white;
+            padding: 8px;
+            z-index: 3000;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Navigation */
+        .floating-nav {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            animation: floatNav 6s ease-in-out infinite;
+        }
+
+        .floating-nav a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+            background: rgba(16, 185, 129, 0.1);
+            position: relative;
+        }
+
+        .floating-nav a::after {
+            content: attr(aria-label);
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-card);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .floating-nav a:hover::after,
+        .floating-nav a:focus::after {
+            opacity: 1;
+        }
+
+        .floating-nav a:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .floating-nav a.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Top controls - Correction accessibilité */
+        .top-controls {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 2001;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .control-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            color: var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            border: none;
+            outline: none;
+        }
+
+        .control-btn:focus-visible {
+            box-shadow: 0 0 0 3px var(--accent);
+        }
+
+        .control-btn::after {
+            content: attr(title);
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-card);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .control-btn:hover::after,
+        .control-btn:focus-visible::after {
+            opacity: 1;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Hero section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0 1.5rem;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 2.5rem;
+            border-radius: 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .profile-container {
+            position: relative;
+            margin: 0 auto 2rem;
+            width: 180px;
+            height: 180px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+        }
+
+        .profile-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--biotech);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            border: 3px solid var(--bg-card);
+            animation: pulse 2s infinite;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin: .3em 0;
+            background: linear-gradient(45deg, var(--accent), var(--biotech));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .dual-badge {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-bio {
+            background: linear-gradient(45deg, var(--biotech), #8a2be2);
+            color: white;
+        }
+
+        .badge-finance {
+            background: linear-gradient(45deg, var(--finance), #ffd700);
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: .85rem 1.8rem;
+            border-radius: 9999px;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            margin: .5rem .5rem 0 0;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.6s;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            background: #0da271;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(16, 185, 129, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: rgba(16, 185, 129, 0.15);
+        }
+
+        .btn-download {
+            background: linear-gradient(45deg, var(--finance), #ffd700);
+            color: var(--primary);
+        }
+
+        /* Sections */
+        .section-container {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3.5rem;
+            margin: 2rem auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+            max-width: 1200px;
+            position: relative;
+        }
+
+        section {
+            padding: 5rem 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 5px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--muted);
+            max-width: 800px;
+            margin: 1rem auto 0;
+            line-height: 1.7;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--accent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 70px;
+            width: 100%;
+            display: flex;
+        }
+
+        .timeline-item:nth-child(odd) {
+            justify-content: flex-start;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-end;
+        }
+
+        .timeline-content {
+            width: 45%;
+            position: relative;
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 30px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--accent);
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.2);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -11px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -11px;
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+            gap: 8px;
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--biotech);
+            font-family: var(--font-heading);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timeline-company {
+            font-weight: 600;
+            color: var(--finance);
+            margin-bottom: 15px;
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .timeline-list {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .timeline-list li {
+            margin-bottom: 10px;
+            position: relative;
+            line-height: 1.6;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .timeline-list li::before {
+            content: "•";
+            color: var(--accent);
+            font-weight: bold;
+            position: absolute;
+            left: -15px;
+            font-size: 1.4rem;
+        }
+
+        /* Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--biotech);
+            font-family: var(--font-heading);
+        }
+
+        .card-subtitle {
+            font-weight: 600;
+            color: var(--finance);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .card-content {
+            color: var(--muted);
+            flex-grow: 1;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        /* Skills */
+        .skills-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            margin-bottom: 2rem;
+            padding: 25px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+        }
+
+        .skill-category h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-heading);
+        }
+
+        .skill-category h3 i {
+            font-size: 1.8rem;
+        }
+
+        .skill-item {
+            margin-bottom: 20px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .skill-bar {
+            height: 10px;
+            background: var(--border);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--biotech));
+            border-radius: 5px;
+            transition: width 1.5s ease;
+        }
+
+        /* Projects */
+        .search-container {
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 20px 16px 55px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--primary);
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15), 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 1.3rem;
+        }
+
+        .project-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--biotech), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.1));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .project-card:hover .project-image::before {
+            opacity: 1;
+        }
+
+        .project-content {
+            padding: 25px;
+            background: var(--bg-card);
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-family: var(--font-heading);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .project-subtitle {
+            color: var(--finance);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .project-description {
+            color: var(--muted);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .project-tag {
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Testimonials */
+        .testimonials-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: "\201C";
+            position: absolute;
+            top: -30px;
+            left: -15px;
+            font-size: 120px;
+            color: var(--accent);
+            opacity: 0.1;
+            font-family: Georgia, serif;
+            z-index: 0;
+        }
+
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            padding-left: 30px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--biotech), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            margin-right: 20px;
+            flex-shrink: 0;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            font-family: var(--font-heading);
+        }
+
+        .author-info p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* Education Section */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .education-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .education-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .education-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .education-date {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .education-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-family: var(--font-heading);
+        }
+
+        .education-institution {
+            color: var(--finance);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .education-description {
+            color: var(--muted);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.5rem;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .contact-item:hover .contact-icon {
+            transform: rotate(15deg);
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.3rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0,0,0,.08);
+            border: 1px solid var(--border);
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--primary);
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+        }
+
+        textarea.form-control {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        .form-message {
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .form-message.is-visible {
+            display: block;
+        }
+
+        .form-message.success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .form-message.error {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid #ef4444;
+        }
+
+        /* Confidentialité */
+        .confidential {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .confidential .reveal-btn {
+            display: inline-block;
+            padding: 2px 8px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 4px;
+            color: var(--accent);
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .confidential .reveal-btn:hover {
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        .confidential .value {
+            display: none;
+        }
+
+        .confidential.revealed .reveal-btn {
+            display: none;
+        }
+
+        .confidential.revealed .value {
+            display: inline;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, var(--primary), #1e293b);
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+            margin-top: 5rem;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1920');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--accent), var(--biotech));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .footer-tagline {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-social a {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            margin-top: 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatNav {
+            0% { transform: translateX(-50%) translateY(0px); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+            100% { transform: translateX(-50%) translateY(0px); }
+        }
+        
+        @keyframes spin { 
+            to { transform: rotate(360deg); } 
+        }
+
+        /* Progress bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: transparent;
+            z-index: 2002;
+        }
+
+        .progress-bar {
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--biotech));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Editor */
+        .editor-panel {
+            position: fixed;
+            top: 0;
+            left: -350px;
+            width: 350px;
+            height: 100vh;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            z-index: 2100;
+            box-shadow: 5px 0 20px rgba(0,0,0,0.1);
+            transition: left 0.4s ease;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .editor-panel.active {
+            left: 0;
+        }
+
+        .editor-toggle {
+            position: fixed;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            background: var(--accent);
+            color: white;
+            padding: 15px 10px;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            z-index: 2099;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .editor-toggle:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .editor-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .editor-tab {
+            flex: 1;
+            min-width: 80px;
+            padding: 10px;
+            background: var(--border);
+            border: none;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .editor-tab.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .editor-section {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .editor-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .editor-group {
+            margin-bottom: 15px;
+        }
+
+        .editor-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .editor-input {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--primary);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .editor-textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--primary);
+            font-family: 'Inter', sans-serif;
+            resize: vertical;
+        }
+
+        .editor-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .editor-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: var(--accent);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .editor-btn:hover {
+            background: #0da271;
+        }
+
+        .editor-btn.secondary {
+            background: var(--border);
+            color: var(--primary);
+        }
+
+        .editor-btn.secondary:hover {
+            background: var(--muted);
+        }
+
+        /* Editable elements */
+        .editable {
+            position: relative;
+            cursor: default;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            padding: 2px 4px;
+        }
+
+        .edit-mode .editable {
+            cursor: text;
+            outline: 2px dashed var(--accent);
+            padding: 8px;
+            background: rgba(16, 185, 129, 0.1);
+        }
+        
+        .edit-mode .editable:hover {
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        .edit-icon {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--accent);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 100;
+            pointer-events: none;
+        }
+        
+        .edit-mode .editable:hover .edit-icon {
+            opacity: 1;
+        }
+
+        /* Edit Section Button */
+        .edit-section-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .edit-section-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                justify-content: flex-start !important;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px;
+                text-align: left;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot {
+                left: 19px;
+            }
+            
+            .section-container {
+                padding: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 3rem 1rem;
+            }
+            
+            .floating-nav {
+                bottom: 1rem;
+                padding: 0.5rem;
+            }
+            
+            .floating-nav a {
+                width: 40px;
+                height: 40px;
+                font-size: 0.9rem;
+            }
+            
+            .hero-content {
+                padding: 1.8rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-container {
+                padding: 2rem;
+            }
+            
+            .editor-panel {
+                width: 280px;
+                left: -280px;
+            }
+            
+            .top-controls {
+                top: 0.5rem;
+                right: 0.5rem;
+                gap: 0.3rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .floating-nav, .top-controls, .editor-toggle, .editor-panel, .edit-section-btn {
+                display: none !important;
+            }
+            
+            body {
+                background: white !important;
+                color: black !important;
+                background-image: none !important;
+            }
+            
+            body::before {
+                background: none !important;
+            }
+            
+            .section-container, .hero-content, .card, .timeline-content, .project-card, .contact-form, .contact-item, .education-card {
+                background: white !important;
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+            }
+            
+            .progress-container, .form-message {
+                display: none;
+            }
+            
+            .hero {
+                min-height: auto;
+                padding: 3rem 0;
+            }
+            
+            section {
+                padding: 2rem 0;
+            }
+            
+            .btn {
+                display: none;
+            }
+            
+            .footer-social a {
+                display: none;
+            }
+            
+            .confidential .value {
+                display: inline !important;
+            }
+            
+            .confidential .reveal-btn {
+                display: none !important;
+            }
+        }
+        
+        /* Nouvelle section Langues et Intérêts */
+        .languages-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .language-item {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 15px 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+        
+        .language-item i {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 2rem;
+        }
+        
+        .interest-item {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .interest-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .interest-item i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        
+        /* Bouton de réinitialisation */
+        .reset-btn {
+            background: #ef4444;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .reset-btn:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        /* Nouveaux styles pour les sections modulables */
+        .section-manager {
+            margin-top: 20px;
+        }
+        
+        .section-list {
+            list-style: none;
+            padding: 10px;
+            background: var(--bg);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .section-item {
+            padding: 10px;
+            background: var(--bg-card);
+            margin-bottom: 8px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: move;
+        }
+        
+        .section-item:hover {
+            background: rgba(16, 185, 129, 0.1);
+        }
+        
+        .section-item .actions {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .section-item .actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--muted);
+        }
+        
+        .section-item .actions button:hover {
+            color: var(--accent);
+        }
+        
+        .add-section-form {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .add-section-form select {
+            flex: 1;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--primary);
+        }
+        
+        /* Indicateur de traduction */
+        .lang-indicator {
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            padding: 5px 10px;
+            background: var(--accent);
+            color: white;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            z-index: 2000;
+        }
+
+        /* Sous-sections */
+        .sub-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(16, 185, 129, 0.05);
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            position: relative;
+        }
+        
+        .add-subsection-btn {
+            margin-top: 15px;
+            padding: 8px 15px;
+            background: rgba(16, 185, 129, 0.1);
+            border: none;
+            border-radius: 6px;
+            color: var(--accent);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .add-subsection-btn:hover {
+            background: rgba(16, 185, 129, 0.2);
+        }
+        
+        .icon-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .icon-option {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .icon-option:hover {
+            background: rgba(16, 185, 129, 0.1);
+            transform: scale(1.1);
+        }
+        
+        .icon-option.selected {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .skill-percent-input {
+            width: 40px;
+            padding: 2px 5px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        /* Nouveaux styles pour l'ajout d'expérience */
+        .add-experience-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px dashed var(--accent);
+            border-radius: 8px;
+            color: var(--accent);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-experience-btn:hover {
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        .new-experience-form {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 1px solid var(--border);
+            display: none;
+        }
+
+        .new-experience-form .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Google Translate */
+        #google_translate_element {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 2000;
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        /* Nouveaux intérêts */
+        .add-interest-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .add-interest-input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        
+        .interest-actions {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+            justify-content: flex-end;
+        }
+        
+        .interest-actions button {
+            padding: 3px 8px;
+            background: rgba(16, 185, 129, 0.1);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Boutons d'action pour sous-sections */
+        .subsection-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+        }
+        
+        .subsection-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .subsection-btn:hover {
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        /* Formulaire de sous-section */
+        .new-subsection-form {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 1px solid var(--border);
+            display: none;
+        }
+        
+        .subsection-icon-preview {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip link for accessibility -->
+    <a href="#main-content" class="skip-link">Passer au contenu principal</a>
+    
+    <!-- Progress bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    
+    <!-- Top controls -->
+    <div class="top-controls">
+        <button class="control-btn" id="theme-toggle" title="Changer le thème" aria-label="Changer le thème">
+            <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+        <button class="control-btn" id="export-btn" title="Exporter en HTML" aria-label="Exporter en HTML">
+            <i class="fas fa-download" aria-hidden="true"></i>
+        </button>
+        <button class="control-btn" id="save-btn" title="Sauvegarder" aria-label="Sauvegarder">
+            <i class="fas fa-save" aria-hidden="true"></i>
+        </button>
+        <button class="control-btn" id="load-btn" title="Charger" aria-label="Charger">
+            <i class="fas fa-folder-open" aria-hidden="true"></i>
+        </button>
+        <button class="control-btn" id="edit-mode-toggle" title="Mode édition" aria-label="Mode édition">
+            <i class="fas fa-edit" aria-hidden="true"></i>
+        </button>
+        <button class="control-btn" id="print-btn" title="Imprimer" aria-label="Imprimer">
+            <i class="fas fa-print" aria-hidden="true"></i>
+        </button>
+        <button class="control-btn" id="confidentiality-toggle" title="Mode confidentialité" aria-label="Mode confidentialité">
+            <i class="fas fa-eye-slash" aria-hidden="true"></i>
+        </button>
+        <button class="control-btn" id="translate-btn" title="Traduire le site" aria-label="Traduire le site">
+            <i class="fas fa-globe" aria-hidden="true"></i>
+        </button>
+        <button class="control-btn" id="export-pdf-btn" title="Exporter en PDF" aria-label="Exporter en PDF">
+            <i class="fas fa-file-pdf" aria-hidden="true"></i>
+        </button>
+    </div>
+    
+    <!-- Google Translate Element -->
+    <div id="google_translate_element"></div>
+    
+    <!-- Editor Toggle -->
+    <button class="editor-toggle" id="editor-toggle" aria-label="Ouvrir l'éditeur">
+        <i class="fas fa-edit" aria-hidden="true"></i>
+    </button>
+    
+    <!-- Editor Panel -->
+    <div class="editor-panel" id="editor-panel">
+        <div class="editor-section">
+            <h3><i class="fas fa-user-edit" aria-hidden="true"></i> Éditeur de Portfolio</h3>
+            <p>Modifiez votre portfolio en temps réel</p>
+        </div>
+        
+        <div class="editor-tabs">
+            <button class="editor-tab active" data-tab="general">Général</button>
+            <button class="editor-tab" data-tab="about">À propos</button>
+            <button class="editor-tab" data-tab="experience">Expérience</button>
+            <button class="editor-tab" data-tab="education">Éducation</button>
+            <button class="editor-tab" data-tab="skills">Compétences</button>
+            <button class="editor-tab" data-tab="projects">Projets</button>
+            <button class="editor-tab" data-tab="contact">Contact</button>
+            <button class="editor-tab" data-tab="languages">Langues & Intérêts</button>
+            <button class="editor-tab" data-tab="sections">Gestion Sections</button>
+        </div>
+        
+        <div class="tab-pane active" id="tab-general">
+            <div class="editor-section">
+                <h3><i class="fas fa-sliders-h" aria-hidden="true"></i> Options Générales</h3>
+                <div class="editor-group"><label for="edit-name">Nom complet</label><input type="text" class="editor-input" id="edit-name"></div>
+                <div class="editor-group"><label for="edit-title">Titre</label><input type="text" class="editor-input" id="edit-title"></div>
+                <div class="editor-group"><label for="edit-description">Description</label><textarea class="editor-textarea" id="edit-description"></textarea></div>
+                <div class="editor-group"><label for="edit-image">Image de profil (URL)</label><input type="text" class="editor-input" id="edit-image"></div>
+                <div class="editor-group"><label for="edit-background">Image de fond (URL)</label><input type="text" class="editor-input" id="edit-background"></div>
+            </div>
+            <div class="editor-section">
+                <h3><i class="fas fa-paint-brush" aria-hidden="true"></i> Personnalisation</h3>
+                <div class="editor-group"><label for="edit-color-primary">Couleur principale</label><input type="color" class="editor-input" id="edit-color-primary" value="#10b981"></div>
+                <div class="editor-group"><label for="edit-color-biotech">Couleur Biotech</label><input type="color" class="editor-input" id="edit-color-biotech" value="#6a0dad"></div>
+                <div class="editor-group"><label for="edit-color-finance">Couleur Finance</label><input type="color" class="editor-input" id="edit-color-finance" value="#d4af37"></div>
+                <div class="editor-group"><label for="edit-theme">Thème</label><select class="editor-input" id="edit-theme"><option value="light">Clair</option><option value="dark">Sombre</option></select></div>
+            </div>
+        </div>
+        <div class="tab-pane" id="tab-about">
+            <div class="editor-section">
+                <h3><i class="fas fa-info-circle" aria-hidden="true"></i> Section À Propos</h3>
+                <div class="editor-group"><label for="edit-about-title">Titre de la section</label><input type="text" class="editor-input" id="edit-about-title"></div>
+                <div class="editor-group"><label for="edit-about-subtitle">Sous-titre</label><input type="text" class="editor-input" id="edit-about-subtitle"></div>
+                <button class="add-subsection-btn" id="add-about-subsection"><i class="fas fa-plus"></i> Ajouter une sous-section</button>
+            </div>
+            <div class="editor-section">
+                <h3><i class="fas fa-dna" aria-hidden="true"></i> Compétence Bioinformatique</h3>
+                <div class="editor-group"><label for="edit-bio-title">Titre</label><input type="text" class="editor-input" id="edit-bio-title"></div>
+                <div class="editor-group"><label for="edit-bio-content">Description</label><textarea class="editor-textarea" id="edit-bio-content"></textarea></div>
+                <div class="editor-group">
+                    <label>Icône</label>
+                    <div class="icon-selector" id="bio-icon-selector">
+                        <div class="icon-option" data-icon="dna"><i class="fas fa-dna"></i></div>
+                        <div class="icon-option" data-icon="microscope"><i class="fas fa-microscope"></i></div>
+                        <div class="icon-option" data-icon="flask"><i class="fas fa-flask"></i></div>
+                        <div class="icon-option" data-icon="virus"><i class="fas fa-virus"></i></div>
+                        <div class="icon-option" data-icon="seedling"><i class="fas fa-seedling"></i></div>
+                        <div class="icon-option" data-icon="brain"><i class="fas fa-brain"></i></div>
+                        <div class="icon-option" data-icon="atom"><i class="fas fa-atom"></i></div>
+                        <div class="icon-option" data-icon="leaf"><i class="fas fa-leaf"></i></div>
+                        <div class="icon-option" data-icon="vial"><i class="fas fa-vial"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="editor-section">
+                <h3><i class="fas fa-chart-line" aria-hidden="true"></i> Compétence Finance</h3>
+                <div class="editor-group"><label for="edit-finance-title">Titre</label><input type="text" class="editor-input" id="edit-finance-title"></div>
+                <div class="editor-group"><label for="edit-finance-content">Description</label><textarea class="editor-textarea" id="edit-finance-content"></textarea></div>
+                <div class="editor-group">
+                    <label>Icône</label>
+                    <div class="icon-selector" id="finance-icon-selector">
+                        <div class="icon-option" data-icon="chart-line"><i class="fas fa-chart-line"></i></div>
+                        <div class="icon-option" data-icon="chart-bar"><i class="fas fa-chart-bar"></i></div>
+                        <div class="icon-option" data-icon="coins"><i class="fas fa-coins"></i></div>
+                        <div class="icon-option" data-icon="money-bill-wave"><i class="fas fa-money-bill-wave"></i></div>
+                        <div class="icon-option" data-icon="calculator"><i class="fas fa-calculator"></i></div>
+                        <div class="icon-option" data-icon="wallet"><i class="fas fa-wallet"></i></div>
+                        <div class="icon-option" data-icon="hand-holding-usd"><i class="fas fa-hand-holding-usd"></i></div>
+                        <div class="icon-option" data-icon="piggy-bank"><i class="fas fa-piggy-bank"></i></div>
+                        <div class="icon-option" data-icon="search-dollar"><i class="fas fa-search-dollar"></i></div>
+                        <div class="icon-option" data-icon="landmark"><i class="fas fa-landmark"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="editor-section">
+                <h3><i class="fas fa-laptop-code" aria-hidden="true"></i> Compétence Technologie</h3>
+                <div class="editor-group"><label for="edit-tech-title">Titre</label><input type="text" class="editor-input" id="edit-tech-title"></div>
+                <div class="editor-group"><label for="edit-tech-content">Description</label><textarea class="editor-textarea" id="edit-tech-content"></textarea></div>
+                <div class="editor-group">
+                    <label>Icône</label>
+                    <div class="icon-selector" id="tech-icon-selector">
+                        <div class="icon-option" data-icon="laptop-code"><i class="fas fa-laptop-code"></i></div>
+                        <div class="icon-option" data-icon="code"><i class="fas fa-code"></i></div>
+                        <div class="icon-option" data-icon="robot"><i class="fas fa-robot"></i></div>
+                        <div class="icon-option" data-icon="server"><i class="fas fa-server"></i></div>
+                        <div class="icon-option" data-icon="database"><i class="fas fa-database"></i></div>
+                        <div class="icon-option" data-icon="microchip"><i class="fas fa-microchip"></i></div>
+                        <div class="icon-option" data-icon="network-wired"><i class="fas fa-network-wired"></i></div>
+                        <div class="icon-option" data-icon="cloud"><i class="fas fa-cloud"></i></div>
+                        <div class="icon-option" data-icon="mobile-alt"><i class="fas fa-mobile-alt"></i></div>
+                        <div class="icon-option" data-icon="cogs"><i class="fas fa-cogs"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane" id="tab-experience">
+            <div class="editor-section">
+                <h3><i class="fas fa-briefcase" aria-hidden="true"></i> Section Expérience</h3>
+                <div class="editor-group"><label for="edit-exp-title">Titre de la section</label><input type="text" class="editor-input" id="edit-exp-title"></div>
+                <div class="editor-group"><label for="edit-exp-subtitle">Sous-titre</label><input type="text" class="editor-input" id="edit-exp-subtitle"></div>
+                <button class="add-subsection-btn" id="add-experience-btn-editor"><i class="fas fa-plus"></i> Ajouter une expérience</button>
+            </div>
+            <div class="editor-section">
+                <h3><i class="fas fa-building" aria-hidden="true"></i> Expérience OVB</h3>
+                <div class="editor-group"><label for="edit-ovb-date">Date</label><input type="text" class="editor-input" id="edit-ovb-date"></div>
+                <div class="editor-group"><label for="edit-ovb-title">Titre</label><input type="text" class="editor-input" id="edit-ovb-title"></div>
+                <div class="editor-group"><label for="edit-ovb-company">Entreprise</label><input type="text" class="editor-input" id="edit-ovb-company"></div>
+                <div class="editor-group"><label for="edit-ovb-desc">Description (une ligne par point)</label><textarea class="editor-textarea" id="edit-ovb-desc"></textarea></div>
+            </div>
+            <div class="editor-section">
+                <h3><i class="fas fa-laptop" aria-hidden="true"></i> Expérience Consultant IT</h3>
+                <div class="editor-group"><label for="edit-it-date">Date</label><input type="text" class="editor-input" id="edit-it-date"></div>
+                <div class="editor-group"><label for="edit-it-title">Titre</label><input type="text" class="editor-input" id="edit-it-title"></div>
+                <div class="editor-group"><label for="edit-it-company">Entreprise</label><input type="text" class="editor-input" id="edit-it-company"></div>
+                <div class="editor-group"><label for="edit-it-desc">Description (une ligne par point)</label><textarea class="editor-textarea" id="edit-it-desc"></textarea></div>
+            </div>
+        </div>
+        <div class="tab-pane" id="tab-education"><div class="editor-section"><h3><i class="fas fa-graduation-cap" aria-hidden="true"></i> Section Éducation</h3><div class="editor-group"><label for="edit-education-title">Titre</label><input type="text" class="editor-input" id="edit-education-title"></div><div class="editor-group"><label for="edit-education-subtitle">Sous-titre</label><input type="text" class="editor-input" id="edit-education-subtitle"></div><button class="add-subsection-btn"><i class="fas fa-plus"></i> Ajouter une formation</button></div></div>
+        <div class="tab-pane" id="tab-skills">
+            <div class="editor-section"><h3><i class="fas fa-chart-pie" aria-hidden="true"></i> Section Compétences</h3><div class="editor-group"><label for="edit-skills-title">Titre</label><input type="text" class="editor-input" id="edit-skills-title"></div><div class="editor-group"><label for="edit-skills-subtitle">Sous-titre</label><input type="text" class="editor-input" id="edit-skills-subtitle"></div><button class="add-subsection-btn"><i class="fas fa-plus"></i> Ajouter une compétence</button></div>
+            <div class="editor-section">
+                <h3><i class="fas fa-chart-bar" aria-hidden="true"></i> Compétences Bioinformatique</h3>
+                <div class="editor-group"><label for="edit-skill-bio1-name">Analyse génomique</label><input type="number" min="0" max="100" class="editor-input" id="edit-skill-bio1-name" value="95"></div>
+                <div class="editor-group"><label for="edit-skill-bio2-name">Modélisation moléculaire</label><input type="number" min="0" max="100" class="editor-input" id="edit-skill-bio2-name" value="90"></div>
+            </div>
+            <div class="editor-section">
+                <h3><i class="fas fa-code" aria-hidden="true"></i> Compétences Développement</h3>
+                <div class="editor-group"><label for="edit-skill-dev1-name">Python</label><input type="number" min="0" max="100" class="editor-input" id="edit-skill-dev1-name" value="95"></div>
+                <div class="editor-group"><label for="edit-skill-dev2-name">Bash/Shell</label><input type="number" min="0" max="100" class="editor-input" id="edit-skill-dev2-name" value="90"></div>
+            </div>
+            <div class="editor-section">
+                <h3><i class="fas fa-coins" aria-hidden="true"></i> Compétences Finance</h3>
+                <div class="editor-group"><label for="edit-skill-fin1-name">Gestion de patrimoine</label><input type="number" min="0" max="100" class="editor-input" id="edit-skill-fin1-name" value="85"></div>
+                <div class="editor-group"><label for="edit-skill-fin2-name">Analyse financière</label><input type="number" min="0" max="100" class="editor-input" id="edit-skill-fin2-name" value="80"></div>
+            </div>
+        </div>
+        <div class="tab-pane" id="tab-projects"><div class="editor-section"><h3><i class="fas fa-code" aria-hidden="true"></i> Section Projets</h3><div class="editor-group"><label for="edit-projects-title">Titre</label><input type="text" class="editor-input" id="edit-projects-title"></div><div class="editor-group"><label for="edit-projects-subtitle">Sous-titre</label><input type="text" class="editor-input" id="edit-projects-subtitle"></div><button class="add-subsection-btn"><i class="fas fa-plus"></i> Ajouter un projet</button></div></div>
+        <div class="tab-pane" id="tab-contact"><div class="editor-section"><h3><i class="fas fa-envelope" aria-hidden="true"></i> Section Contact</h3><div class="editor-group"><label for="edit-contact-title">Titre</label><input type="text" class="editor-input" id="edit-contact-title"></div><div class="editor-group"><label for="edit-contact-subtitle">Sous-titre</label><input type="text" class="editor-input" id="edit-contact-subtitle"></div><button class="add-subsection-btn"><i class="fas fa-plus"></i> Ajouter un contact</button></div></div>
+        <div class="tab-pane" id="tab-languages">
+            <div class="editor-section"><h3><i class="fas fa-language" aria-hidden="true"></i> Langues & Intérêts</h3><div class="editor-group"><label for="edit-languages-title">Titre</label><input type="text" class="editor-input" id="edit-languages-title"></div></div>
+            <div class="editor-section"><h3><i class="fas fa-heart" aria-hidden="true"></i> Intérêts</h3><div class="editor-group"><label for="edit-interests-title">Titre</label><input type="text" class="editor-input" id="edit-interests-title"></div></div>
+            
+            <div class="editor-section">
+                <h3><i class="fas fa-plus-circle" aria-hidden="true"></i> Ajouter une langue</h3>
+                <div class="form-row">
+                    <div class="editor-group">
+                        <label for="new-language-name">Langue</label>
+                        <input type="text" class="editor-input" id="new-language-name" placeholder="Ex: Espagnol">
+                    </div>
+                    <div class="editor-group">
+                        <label for="new-language-level">Niveau</label>
+                        <input type="text" class="editor-input" id="new-language-level" placeholder="Ex: Intermédiaire">
+                    </div>
+                </div>
+                <button class="editor-btn" id="add-language-btn"><i class="fas fa-plus"></i> Ajouter</button>
+            </div>
+            
+            <div class="editor-section">
+                <h3><i class="fas fa-plus-circle" aria-hidden="true"></i> Ajouter un intérêt</h3>
+                <div class="form-row">
+                    <div class="editor-group">
+                        <label for="new-interest-name">Intérêt</label>
+                        <input type="text" class="editor-input" id="new-interest-name" placeholder="Ex: Photographie">
+                    </div>
+                    <div class="editor-group">
+                        <label for="new-interest-icon">Icône</label>
+                        <select class="editor-input" id="new-interest-icon">
+                            <option value="camera">Appareil photo</option>
+                            <option value="music">Musique</option>
+                            <option value="book">Lecture</option>
+                            <option value="bicycle">Vélo</option>
+                            <option value="mountain">Randonnée</option>
+                            <option value="plane">Voyage</option>
+                            <option value="utensils">Cuisine</option>
+                            <option value="paint-brush">Art</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="editor-btn" id="add-interest-btn"><i class="fas fa-plus"></i> Ajouter</button>
+            </div>
+        </div>
+        <div class="tab-pane" id="tab-sections">
+            <div class="editor-section">
+                <h3><i class="fas fa-columns" aria-hidden="true"></i> Gestion des Sections</h3>
+                <p>Ajoutez, supprimez ou réorganisez les sections de votre portfolio</p>
+            </div>
+            
+            <div class="section-manager">
+                <h4>Sections Actuelles</h4>
+                <ul class="section-list" id="section-list">
+                    <li class="section-item" data-id="about">À propos <div class="actions"><button class="remove-section"><i class="fas fa-times"></i></button></div></li>
+                    <li class="section-item" data-id="experience">Expérience <div class="actions"><button class="remove-section"><i class="fas fa-times"></i></button></div></li>
+                    <li class="section-item" data-id="education">Éducation <div class="actions"><button class="remove-section"><i class="fas fa-times"></i></button></div></li>
+                    <li class="section-item" data-id="skills">Compétences <div class="actions"><button class="remove-section"><i class="fas fa-times"></i></button></div></li>
+                    <li class="section-item" data-id="projects">Projets <div class="actions"><button class="remove-section"><i class="fas fa-times"></i></button></div></li>
+                    <li class="section-item" data-id="languages">Langues & Intérêts <div class="actions"><button class="remove-section"><i class="fas fa-times"></i></button></div></li>
+                    <li class="section-item" data-id="contact">Contact <div class="actions"><button class="remove-section"><i class="fas fa-times"></i></button></div></li>
+                </ul>
+                
+                <div class="add-section-form">
+                    <select id="new-section-type">
+                        <option value="">Sélectionnez une section à ajouter</option>
+                        <option value="testimonials">Témoignages</option>
+                        <option value="certifications">Certifications</option>
+                        <option value="publications">Publications</option>
+                        <option value="volunteering">Bénévolat</option>
+                        <option value="awards">Récompenses</option>
+                        <option value="courses">Formations</option>
+                    </select>
+                    <button class="editor-btn" id="add-section-btn"><i class="fas fa-plus"></i> Ajouter</button>
+                </div>
+            </div>
+        </div>
+        <div class="editor-buttons">
+            <button class="editor-btn" id="apply-changes"><i class="fas fa-check" aria-hidden="true"></i> Appliquer</button>
+            <button class="editor-btn secondary" id="close-editor"><i class="fas fa-times" aria-hidden="true"></i> Fermer</button>
+        </div>
+        <button class="reset-btn" id="reset-btn"><i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser</button>
+    </div>
+    
+    <!-- Floating navigation -->
+    <nav class="floating-nav" aria-label="Navigation principale">
+        <a href="#hero" class="active" aria-label="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
+        <a href="#about" aria-label="À propos"><i class="fas fa-user" aria-hidden="true"></i></a>
+        <a href="#experience" aria-label="Expérience"><i class="fas fa-briefcase" aria-hidden="true"></i></a>
+        <a href="#education" aria-label="Éducation"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
+        <a href="#skills" aria-label="Compétences"><i class="fas fa-chart-pie" aria-hidden="true"></i></a>
+        <a href="#projects" aria-label="Projets"><i class="fas fa-code" aria-hidden="true"></i></a>
+        <a href="#languages" aria-label="Langues et Intérêts"><i class="fas fa-language" aria-hidden="true"></i></a>
+        <a href="#contact" aria-label="Contact"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+    </nav>
+    
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content" data-aos="zoom-in" data-aos-duration="800">
+                <div class="profile-container">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Photo de Alexandre Gomes" class="profile-image" id="profile-image" width="400" height="400" fetchpriority="high" decoding="async">
+                    <div class="profile-badge">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                    </div>
+                </div>
+                <h1 id="hero-name" class="editable" data-key="general.name">Alexandre Gomes</h1>
+                <p class="hero-subtitle editable" id="hero-title" data-key="general.title">Bioinformaticien & Chercheur en Thérapie Génique • Systèmes IA • Gestion de Patrimoine</p>
+                <div class="dual-badge">
+                    <span class="badge badge-bio"><i class="fas fa-dna" aria-hidden="true"></i> Biotechnologie & Bioinformatique</span>
+                    <span class="badge badge-finance"><i class="fas fa-chart-line" aria-hidden="true"></i> Gestion de Patrimoine</span>
+                </div>
+                <p style="margin-bottom: 2rem; font-size: 1.1rem;" id="hero-description" class="editable" data-key="general.description">
+                    Passionné par l'intersection de la biologie moléculaire, de l'informatique et de la gestion de patrimoine. Mon objectif est de créer des solutions innovantes qui ont un impact tangible et positif.
+                </p>
+                <a href="#experience" class="btn"><i class="fas fa-arrow-right" aria-hidden="true"></i> <span id="btn-discover">Découvrir mon parcours</span></a>
+                <a href="#" class="btn btn-download" id="download-pdf"><i class="fas fa-download" aria-hidden="true"></i> <span id="btn-download">Télécharger mon CV</span></a>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="about" aria-labelledby="about-title">
+            <div class="section-container" data-aos="fade-up">
+                <div class="section-header">
+                    <h2 id="about-title" class="editable" data-key="about.title">À propos de moi</h2>
+                    <p class="section-subtitle editable" data-key="about.subtitle" id="about-subtitle">Un profil hybride alliant une profonde expertise scientifique, technologique et financière.</p>
+                    <div class="edit-section-btn" data-section="about">
+                        <i class="fas fa-edit" aria-hidden="true"></i>
+                    </div>
+                </div>
+                
+                <div class="grid">
+                    <div class="card" data-aos="fade-right" data-aos-delay="100">
+                        <div class="card-icon">
+                            <i class="fas fa-dna" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="card-title editable" id="bio-title" data-key="about.bio.title">Bioinformatique</h3>
+                        <p class="card-content editable" id="bio-content" data-key="about.bio.content">Spécialisé en génomique, biotechnologie et modélisation moléculaire. Passionné par la recherche en thérapie génique et l'analyse de données omiques. Expert en pipelines d'analyse, modélisation 3D de protéines et développement d'algorithmes pour la recherche biomédicale.</p>
+                    </div>
+                    
+                    <div class="card" data-aos="fade-right" data-aos-delay="200">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="card-title editable" id="finance-title" data-key="about.finance.title">Finance</h3>
+                        <p class="card-content editable" id="finance-content" data-key="about.finance.content">Conseil en investissement, optimisation fiscale et planification successorale pour particuliers et PME. Expertise en stratégies patrimoniales sur-mesure. Développement de plateformes IA pour l'analyse financière et la recommandation d'investissements personnalisés.</p>
+                    </div>
+                    
+                    <div class="card" data-aos="fade-right" data-aos-delay="300">
+                        <div class="card-icon">
+                            <i class="fas fa-laptop-code" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="card-title editable" id="tech-title" data-key="about.tech.title">Technologie & IA</h3>
+                        <p class="card-content editable" id="tech-content" data-key="about.tech.content">Développement de scripts d'automatisation, modèles prédictifs et solutions IT. Expertise en réseaux, sécurité et administration système. Création de solutions d'automatisation pour les workflows scientifiques et financiers, avec intégration de modèles d'IA.</p>
+                    </div>
+                </div>
+                
+                <!-- Sous-section ajoutée -->
+                <div class="sub-section" data-aos="fade-up" data-aos-delay="400">
+                    <div class="subsection-actions">
+                        <button class="subsection-btn edit-subsection" title="Modifier">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="subsection-btn delete-subsection" title="Supprimer">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <h3>Innovation & Recherche</h3>
+                    <p>Développement de nouvelles approches en thérapie génique et en modélisation moléculaire pour résoudre des problèmes complexes en médecine.</p>
+                </div>
+                
+                <!-- Bouton Ajouter une sous-section -->
+                <button class="add-subsection-btn" id="add-subsection-about">
+                    <i class="fas fa-plus"></i> Ajouter une sous-section
+                </button>
+                
+                <!-- Formulaire pour nouvelle sous-section -->
+                <div class="new-subsection-form" id="new-subsection-form-about">
+                    <h3>Ajouter une nouvelle sous-section</h3>
+                    <div class="form-group">
+                        <label for="new-subsection-title">Titre</label>
+                        <input type="text" class="form-control" id="new-subsection-title" placeholder="Ex: Recherche & Développement">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-subsection-content">Contenu</label>
+                        <textarea class="form-control" id="new-subsection-content" placeholder="Décrivez cette nouvelle section..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Icône</label>
+                        <div class="icon-selector" id="subsection-icon-selector">
+                            <div class="icon-option" data-icon="lightbulb"><i class="fas fa-lightbulb"></i></div>
+                            <div class="icon-option" data-icon="flask"><i class="fas fa-flask"></i></div>
+                            <div class="icon-option" data-icon="rocket"><i class="fas fa-rocket"></i></div>
+                            <div class="icon-option" data-icon="atom"><i class="fas fa-atom"></i></div>
+                            <div class="icon-option" data-icon="microscope"><i class="fas fa-microscope"></i></div>
+                        </div>
+                    </div>
+                    <div class="subsection-icon-preview" id="subsection-icon-preview">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <button class="btn" id="save-new-subsection"><i class="fas fa-save"></i> Enregistrer</button>
+                    <button class="btn btn-outline" id="cancel-new-subsection">Annuler</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Experience Section -->
+        <section id="experience" aria-labelledby="exp-title">
+            <div class="section-container" data-aos="fade-up">
+                <div class="section-header">
+                    <h2 id="exp-title" class="editable" data-key="experience.title">Expérience Professionnelle</h2>
+                    <p class="section-subtitle editable" id="exp-subtitle" data-key="experience.subtitle">Un parcours diversifié combinant recherche scientifique et conseil financier.</p>
+                    <div class="edit-section-btn" data-section="experience">
+                        <i class="fas fa-edit" aria-hidden="true"></i>
+                    </div>
+                </div>
+                
+                <div class="timeline">
+                    <!-- OVB Conseils -->
+                    <div class="timeline-item" data-aos="fade-right">
+                        <div class="timeline-content">
+                            <div class="timeline-date editable" id="timeline-ovb-date" data-key="experience.items.0.date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> <span class="timeline-text">nov 2023 - aujourd'hui · Tours</span></div>
+                            <h3 class="timeline-title editable" id="timeline-ovb-title" data-key="experience.items.0.title"><i class="fas fa-briefcase" aria-hidden="true"></i> <span class="timeline-text">Conseiller en Gestion de Patrimoine</span></h3>
+                            <span class="timeline-company editable" id="timeline-ovb-company" data-key="experience.items.0.company">OVB Conseils en Patrimoine France · Indépendant</span>
+                            <ul class="timeline-list" id="ovb-experience">
+                                <li class="editable">Guide les clients privés et PME à travers des audits patrimoniaux holistiques.</li>
+                                <li class="editable">Élabore des stratégies d'investissement sur mesure.</li>
+                                <li class="editable">Assure la conformité réglementaire complète.</li>
+                                <li class="editable">Développe une plateforme IA de recommandation financière personnalisée.</li>
+                            </ul>
+                        </div>
+                        <div class="timeline-dot"><i class="fas fa-briefcase" aria-hidden="true"></i></div>
+                    </div>
+                    
+                    <!-- Consultant IT -->
+                    <div class="timeline-item" data-aos="fade-left">
+                        <div class="timeline-content">
+                            <div class="timeline-date editable" id="timeline-it-date" data-key="experience.items.1.date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> <span class="timeline-text">févr 2013 - aujourd'hui · Île-de-France</span></div>
+                            <h3 class="timeline-title editable" id="timeline-it-title" data-key="experience.items.1.title"><i class="fas fa-laptop" aria-hidden="true"></i> <span class="timeline-text">Consultant IT / Technicien Freelance</span></h3>
+                            <span class="timeline-company editable" id="timeline-it-company" data-key="experience.items.1.company">Indépendant</span>
+                            <ul class="timeline-list" id="it-experience">
+                                <li class="editable">Fournit des réparations matérielles et logicielles.</li>
+                                <li class="editable">Développe des scripts d'automatisation.</li>
+                                <li class="editable">Conçoit, sécurise et maintient des infrastructures réseau.</li>
+                                <li class="editable">Diagnostique les goulots d'étranglement des performances.</li>
+                            </ul>
+                        </div>
+                        <div class="timeline-dot"><i class="fas fa-laptop" aria-hidden="true"></i></div>
+                    </div>
+                </div>
+                
+                <!-- Bouton Ajouter une expérience -->
+                <button class="add-experience-btn" id="add-experience-btn">
+                    <i class="fas fa-plus"></i> Ajouter une nouvelle expérience
+                </button>
+                
+                <!-- Formulaire pour nouvelle expérience -->
+                <div class="new-experience-form" id="new-experience-form">
+                    <h3>Ajouter une nouvelle expérience</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="new-exp-date">Date</label>
+                            <input type="text" class="form-control" id="new-exp-date" placeholder="Ex: jan 2020 - déc 2022">
+                        </div>
+                        <div class="form-group">
+                            <label for="new-exp-title">Titre</label>
+                            <input type="text" class="form-control" id="new-exp-title" placeholder="Ex: Développeur Full Stack">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-exp-company">Entreprise</label>
+                        <input type="text" class="form-control" id="new-exp-company" placeholder="Ex: Google">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-exp-description">Description (une ligne par point)</label>
+                        <textarea class="form-control" id="new-exp-description" placeholder="Ex: Développement d'applications web..."></textarea>
+                    </div>
+                    <button class="btn" id="save-new-experience"><i class="fas fa-save"></i> Enregistrer</button>
+                    <button class="btn btn-outline" id="cancel-new-experience">Annuler</button>
+                </div>
+                
+                <!-- Sous-section ajoutée -->
+                <div class="sub-section" data-aos="fade-up" data-aos-delay="400">
+                    <div class="subsection-actions">
+                        <button class="subsection-btn edit-subsection" title="Modifier">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="subsection-btn delete-subsection" title="Supprimer">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <h3>Projets transversaux</h3>
+                    <p>Développement d'applications combinant expertise en bioinformatique et en finance pour des solutions innovantes en santé financière.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Education Section -->
+        <section id="education" aria-labelledby="education-title">
+            <div class="section-container" data-aos="fade-up">
+                <div class="section-header">
+                    <h2 id="education-title" class="editable" data-key="education.title">Formation & Diplômes</h2>
+                    <p class="section-subtitle editable" id="education-subtitle" data-key="education.subtitle">Parcours académique et certifications professionnelles.</p>
+                    <div class="edit-section-btn" data-section="education">
+                        <i class="fas fa-edit" aria-hidden="true"></i>
+                    </div>
+                </div>
+                
+                <div class="education-grid">
+                    <div class="education-card" data-aos="fade-up">
+                        <div class="education-icon">
+                            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                        </div>
+                        <span class="education-date editable">2015 - 2017</span>
+                        <h3 class="education-title editable">Master en Bioinformatique</h3>
+                        <p class="education-institution editable">Université Paris-Saclay</p>
+                        <p class="education-description editable">Spécialisation en analyse génomique et modélisation moléculaire. Mémoire sur les thérapies géniques innovantes.</p>
+                    </div>
+                    
+                    <div class="education-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="education-icon">
+                            <i class="fas fa-certificate" aria-hidden="true"></i>
+                        </div>
+                        <span class="education-date editable">2020</span>
+                        <h3 class="education-title editable">Certification en Gestion de Patrimoine</h3>
+                        <p class="education-institution editable">EFP Conseil</p>
+                        <p class="education-description editable">Formation complète en gestion de patrimoine, fiscalité et stratégies d'investissement.</p>
+                    </div>
+                    
+                    <div class="education-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="education-icon">
+                            <i class="fas fa-laptop-code" aria-hidden="true"></i>
+                        </div>
+                        <span class="education-date editable">2022</span>
+                        <h3 class="education-title editable">Data Science & Machine Learning</h3>
+                        <p class="education-institution editable">OpenClassrooms</p>
+                        <p class="education-description editable">Certification en développement de modèles prédictifs et algorithmes d'apprentissage automatique.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Skills Section -->
+        <section id="skills" aria-labelledby="skills-title">
+            <div class="section-container" data-aos="fade-up">
+                <div class="section-header">
+                    <h2 id="skills-title" class="editable" data-key="skills.title">Compétences</h2>
+                    <p class="section-subtitle editable" id="skills-subtitle" data-key="skills.subtitle">Expertises techniques et domaines de maîtrise.</p>
+                    <div class="edit-section-btn" data-section="skills">
+                        <i class="fas fa-edit" aria-hidden="true"></i>
+                    </div>
+                </div>
+                
+                <div class="skills-container">
+                    <div class="skills-grid">
+                        <div class="skill-category" data-aos="fade-right">
+                            <h3><i class="fas fa-dna" aria-hidden="true"></i> Bioinformatique</h3>
+                            <div class="skill-item">
+                                <div class="skill-name">
+                                    <span class="editable">Analyse génomique</span>
+                                    <span class="skill-percent">95%</span>
+                                    <input type="number" min="0" max="100" class="skill-percent-input" value="95" style="display: none;">
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 95%;"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-name">
+                                    <span class="editable">Modélisation moléculaire</span>
+                                    <span class="skill-percent">90%</span>
+                                    <input type="number" min="0" max="100" class="skill-percent-input" value="90" style="display: none;">
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 90%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-category" data-aos="fade-right" data-aos-delay="100">
+                            <h3><i class="fas fa-laptop-code" aria-hidden="true"></i> Développement</h3>
+                            <div class="skill-item">
+                                <div class="skill-name">
+                                    <span class="editable">Python</span>
+                                    <span class="skill-percent">95%</span>
+                                    <input type="number" min="0" max="100" class="skill-percent-input" value="95" style="display: none;">
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 95%;"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-name">
+                                    <span class="editable">Bash/Shell</span>
+                                    <span class="skill-percent">90%</span>
+                                    <input type="number" min="0" max="100" class="skill-percent-input" value="90" style="display: none;">
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 90%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-category" data-aos="fade-right" data-aos-delay="200">
+                            <h3><i class="fas fa-chart-line" aria-hidden="true"></i> Finance</h3>
+                            <div class="skill-item">
+                                <div class="skill-name">
+                                    <span class="editable">Gestion de patrimoine</span>
+                                    <span class="skill-percent">85%</span>
+                                    <input type="number" min="0" max="100" class="skill-percent-input" value="85" style="display: none;">
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 85%;"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-name">
+                                    <span class="editable">Analyse financière</span>
+                                    <span class="skill-percent">80%</span>
+                                    <input type="number" min="0" max="100" class="skill-percent-input" value="80" style="display: none;">
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 80%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Projects Section -->
+        <section id="projects" aria-labelledby="projects-title">
+            <div class="section-container" data-aos="fade-up">
+                <div class="section-header">
+                    <h2 id="projects-title" class="editable" data-key="projects.title">Projets</h2>
+                    <p class="section-subtitle editable" id="projects-subtitle" data-key="projects.subtitle">Réalisations techniques et scientifiques marquantes.</p>
+                    <div class="edit-section-btn" data-section="projects">
+                        <i class="fas fa-edit" aria-hidden="true"></i>
+                    </div>
+                </div>
+                
+                <div class="search-container">
+                    <div class="search-icon">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                    </div>
+                    <input type="text" class="search-input" id="project-search" placeholder="Rechercher un projet...">
+                </div>
+                
+                <div class="project-filters">
+                    <button class="filter-btn active" data-filter="all">Tous</button>
+                    <button class="filter-btn" data-filter="bioinfo">Bioinformatique</button>
+                    <button class="filter-btn" data-filter="ia">IA</button>
+                    <button class="filter-btn" data-filter="finance">Finance</button>
+                </div>
+                
+                <div class="grid" id="projects-grid">
+                    <div class="project-card" data-aos="flip-left" data-tags="bioinfo ia">
+                        <div class="project-image" style="background: linear-gradient(135deg, var(--biotech), #8a2be2);">
+                            <i class="fas fa-dna" aria-hidden="true"></i>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title editable"><i class="fas fa-project-diagram" aria-hidden="true"></i> Pipeline Bioinformatique</h3>
+                            <p class="project-subtitle editable">PDBCreatorIO • GenAlPDB • BicLipCreatorGI</p>
+                            <div class="project-tags">
+                                <span class="project-tag">Bioinformatique</span>
+                                <span class="project-tag">IA</span>
+                            </div>
+                            <p class="project-description editable">Pipeline Python 3-étapes, 10× gain de temps, 167 systèmes, HPC CALI optimisé pour la modélisation structurale.</p>
+                            <a href="https://github.com/lexboy94/pdb-workflow" class="btn" style="background: var(--biotech);"><i class="fab fa-github" aria-hidden="true"></i> Voir sur GitHub</a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-aos="flip-left" data-aos-delay="100" data-tags="ia finance">
+                        <div class="project-image" style="background: linear-gradient(135deg, var(--finance), #ffd700);">
+                            <i class="fas fa-chart-line" aria-hidden="true"></i>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title editable"><i class="fas fa-chart-pie" aria-hidden="true"></i> Plateforme IA Financière</h3>
+                            <p class="project-subtitle editable">Python • TensorFlow • Streamlit</p>
+                            <div class="project-tags">
+                                <span class="project-tag">IA</span>
+                                <span class="project-tag">Finance</span>
+                            </div>
+                            <p class="project-description editable">Système d'analyse et recommandation d'investissements basé sur l'IA, intégrant données de marché et profils clients.</p>
+                            <a href="#" class="btn" style="background: var(--finance);"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Voir la démo</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sous-section ajoutée -->
+                <div class="sub-section" data-aos="fade-up" data-aos-delay="200">
+                    <div class="subsection-actions">
+                        <button class="subsection-btn edit-subsection" title="Modifier">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="subsection-btn delete-subsection" title="Supprimer">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <h3>Projets open source</h3>
+                    <p>Contributions à plusieurs projets open source dans le domaine de la bioinformatique et de l'IA financière.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Languages & Interests Section -->
+        <section id="languages" aria-labelledby="languages-title">
+            <div class="section-container" data-aos="fade-up">
+                <div class="section-header">
+                    <h2 id="languages-title" class="editable" data-key="languages.title">Langues & Intérêts</h2>
+                    <div class="edit-section-btn" data-section="languages">
+                        <i class="fas fa-edit" aria-hidden="true"></i>
+                    </div>
+                </div>
+                
+                <div class="languages-container" id="languages-container">
+                    <div class="language-item" data-aos="fade-up">
+                        <i class="fas fa-language" aria-hidden="true"></i>
+                        <h4>Français</h4>
+                        <p>Langue maternelle</p>
+                        <div class="interest-actions">
+                            <button class="edit-language" title="Modifier"><i class="fas fa-edit"></i></button>
+                            <button class="delete-language" title="Supprimer"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="language-item" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-language" aria-hidden="true"></i>
+                        <h4>Anglais</h4>
+                        <p>Courant - TOEIC 950</p>
+                        <div class="interest-actions">
+                            <button class="edit-language" title="Modifier"><i class="fas fa-edit"></i></button>
+                            <button class="delete-language" title="Supprimer"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="language-item" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-language" aria-hidden="true"></i>
+                        <h4>Portugais</h4>
+                        <p>Intermédiaire</p>
+                        <div class="interest-actions">
+                            <button class="edit-language" title="Modifier"><i class="fas fa-edit"></i></button>
+                            <button class="delete-language" title="Supprimer"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulaire d'ajout de langue -->
+                <div class="add-language-form">
+                    <h3>Ajouter une langue</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="new-language-name">Langue</label>
+                            <input type="text" class="form-control" id="new-language-name" placeholder="Ex: Espagnol">
+                        </div>
+                        <div class="form-group">
+                            <label for="new-language-level">Niveau</label>
+                            <input type="text" class="form-control" id="new-language-level" placeholder="Ex: Intermédiaire">
+                        </div>
+                    </div>
+                    <button class="btn" id="add-language"><i class="fas fa-plus"></i> Ajouter</button>
+                </div>
+                
+                <div class="section-header" style="margin-top: 2rem;">
+                    <h3 id="interests-title" class="editable" data-key="interests.title">Centres d'intérêt</h3>
+                </div>
+                
+                <div class="interests-grid" id="interests-grid">
+                    <div class="interest-item" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-microscope" aria-hidden="true"></i>
+                        <h4>Recherche scientifique</h4>
+                        <div class="interest-actions">
+                            <button class="edit-interest" title="Modifier"><i class="fas fa-edit"></i></button>
+                            <button class="delete-interest" title="Supprimer"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="interest-item" data-aos="fade-up" data-aos-delay="400">
+                        <i class="fas fa-chart-line" aria-hidden="true"></i>
+                        <h4>Investissements</h4>
+                        <div class="interest-actions">
+                            <button class="edit-interest" title="Modifier"><i class="fas fa-edit"></i></button>
+                            <button class="delete-interest" title="Supprimer"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="interest-item" data-aos="fade-up" data-aos-delay="500">
+                        <i class="fas fa-robot" aria-hidden="true"></i>
+                        <h4>Intelligence Artificielle</h4>
+                        <div class="interest-actions">
+                            <button class="edit-interest" title="Modifier"><i class="fas fa-edit"></i></button>
+                            <button class="delete-interest" title="Supprimer"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="interest-item" data-aos="fade-up" data-aos-delay="600">
+                        <i class="fas fa-book" aria-hidden="true"></i>
+                        <h4>Lecture</h4>
+                        <div class="interest-actions">
+                            <button class="edit-interest" title="Modifier"><i class="fas fa-edit"></i></button>
+                            <button class="delete-interest" title="Supprimer"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="interest-item" data-aos="fade-up" data-aos-delay="700">
+                        <i class="fas fa-hiking" aria-hidden="true"></i>
+                        <h4>Randonnée</h4>
+                        <div class="interest-actions">
+                            <button class="edit-interest" title="Modifier"><i class="fas fa-edit"></i></button>
+                            <button class="delete-interest" title="Supprimer"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="interest-item" data-aos="fade-up" data-aos-delay="800">
+                        <i class="fas fa-plane" aria-hidden="true"></i>
+                        <h4>Voyages</h4>
+                        <div class="interest-actions">
+                            <button class="edit-interest" title="Modifier"><i class="fas fa-edit"></i></button>
+                            <button class="delete-interest" title="Supprimer"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ajouter un nouvel intérêt -->
+                <div class="add-interest-form">
+                    <input type="text" class="add-interest-input" id="new-interest" placeholder="Ajouter un nouvel intérêt...">
+                    <button class="btn" id="add-interest"><i class="fas fa-plus"></i> Ajouter</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact" aria-labelledby="contact-title">
+            <div class="section-container" data-aos="fade-up">
+                <div class="section-header">
+                    <h2 id="contact-title" class="editable" data-key="contact.title">Contact</h2>
+                    <p class="section-subtitle editable" id="contact-subtitle" data-key="contact.subtitle">Disponible pour des collaborations en recherche, conseil ou développement.</p>
+                    <div class="edit-section-btn" data-section="contact">
+                        <i class="fas fa-edit" aria-hidden="true"></i>
+                    </div>
+                </div>
+                
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="contact-item" data-aos="fade-right">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <h3>Email</h3>
+                                <p class="editable confidential">
+                                    <span class="reveal-btn">Cliquer pour révéler</span>
+                                    <span class="value">lexboy94@hotmail.fr</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item" data-aos="fade-right" data-aos-delay="100">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <h3>Téléphone</h3>
+                                <p class="editable confidential">
+                                    <span class="reveal-btn">Cliquer pour révéler</span>
+                                    <span class="value">+33 6 12 34 56 78</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item" data-aos="fade-right" data-aos-delay="200">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <h3>Localisation</h3>
+                                <p class="editable">Tours, France</p>
+                            </div>
+                        </div>
+                        
+                        <div class="social-links">
+                            <a href="https://linkedin.com/in/alexandregomes" class="social-link" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://github.com/alexandregomes" class="social-link" aria-label="GitHub">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://twitter.com/alexandregomes" class="social-link" aria-label="Twitter">
+                                <i class="fab fa-twitter" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form" data-aos="fade-left">
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="name"><i class="fas fa-user" aria-hidden="true"></i> Nom complet</label>
+                                <input type="text" id="name" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email"><i class="fas fa-envelope" aria-hidden="true"></i> Adresse email</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject"><i class="fas fa-tag" aria-hidden="true"></i> Sujet</label>
+                                <input type="text" id="subject" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message"><i class="fas fa-comment" aria-hidden="true"></i> Message</label>
+                                <textarea id="message" class="form-control" required></textarea>
+                            </div>
+                            
+                            <div class="form-message success" id="success-message" role="status" aria-live="polite">
+                                <i class="fas fa-check-circle" aria-hidden="true"></i> Votre message a été envoyé avec succès !
+                            </div>
+                            
+                            <div class="form-message error" id="error-message" role="alert" aria-live="assertive">
+                                <i class="fas fa-exclamation-circle" aria-hidden="true"></i> Une erreur s'est produite. Veuillez réessayer.
+                            </div>
+                            
+                            <button type="submit" class="btn" style="width: 100%;"><i class="fas fa-paper-plane" aria-hidden="true"></i> <span id="btn-send">Envoyer le message</span></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo editable" data-key="general.name">Alexandre Gomes</div>
+            <p class="footer-tagline editable" data-key="general.title">Bioinformaticien & Chercheur en Thérapie Génique • Systèmes IA • Gestion de Patrimoine</p>
+            <div class="footer-social">
+                <a href="https://linkedin.com/in/alexandregomes" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                <a href="https://github.com/alexandregomes" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://twitter.com/alexandregomes" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+            </div>
+            <p class="copyright editable">© 2024 Alexandre Gomes – Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const LS_KEY = 'portfolioData_v7';
+        let portfolioData = {};
+
+        const defaultPortfolioData = {
+            general: {
+                name: "Alexandre Gomes",
+                title: "Bioinformaticien & Chercheur en Thérapie Génique • Systèmes IA • Gestion de Patrimoine",
+                description: "Passionné par l'intersection de la biologie moléculaire, de l'informatique et de la gestion de patrimoine. Mon objectif est de créer des solutions innovantes qui ont un impact tangible et positif.",
+                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+                background: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920",
+                primaryColor: "#10b981",
+                biotechColor: "#6a0dad",
+                financeColor: "#d4af37",
+                theme: "light",
+                language: "fr"
+            },
+            about: {
+                title: "À propos de moi",
+                subtitle: "Un profil hybride alliant une profonde expertise scientifique, technologique et financière.",
+                bio: { title: "Bioinformatique", content: "Spécialisé en génomique, biotechnologie et modélisation moléculaire. Passionné par la recherche en thérapie génique et l'analyse de données omiques. Expert en pipelines d'analyse, modélisation 3D de protéines et développement d'algorithmes pour la recherche biomédicale.", icon: "dna" },
+                finance: { title: "Gestion de Patrimoine", content: "Conseil en investissement, optimisation fiscale et planification successorale pour particuliers et PME. Expertise en stratégies patrimoniales sur-mesure. Développement de plateformes IA pour l'analyse financière et la recommandation d'investissements personnalisés.", icon: "chart-line" },
+                tech: { title: "Technologie & IA", content: "Développement de scripts d'automatisation, modèles prédictifs et solutions IT. Expertise en réseaux, sécurité et administration système. Création de solutions d'automatisation pour les workflows scientifiques et financiers, avec intégration de modèles d'IA.", icon: "laptop-code" },
+                subsections: [
+                    { title: "Innovation & Recherche", content: "Développement de nouvelles approches en thérapie génique et en modélisation moléculaire pour résoudre des problèmes complexes en médecine." }
+                ]
+            },
+            experience: {
+                title: "Expérience Professionnelle",
+                subtitle: "Un parcours diversifié combinant recherche scientifique et conseil financier.",
+                items: [{
+                    date: "nov 2023 - aujourd'hui · Tours",
+                    title: "Conseiller en Gestion de Patrimoine",
+                    company: "OVB Conseils en Patrimoine France · Indépendant",
+                    description: "Guide les clients privés et PME à travers des audits patrimoniaux holistiques.\nÉlabore des stratégies d'investissement sur mesure.\nAssure la conformité réglementaire complète.\nDéveloppe une plateforme IA de recommandation financière personnalisée."
+                }, {
+                    date: "févr 2013 - aujourd'hui · Île-de-France",
+                    title: "Consultant IT / Technicien Freelance",
+                    company: "Indépendant",
+                    description: "Fournit des réparations matérielles et logicielles.\nDéveloppe des scripts d'automatisation.\nConçoit, sécurise et maintient des infrastructures réseau.\nDiagnostique les goulots d'étranglement des performances."
+                }],
+                subsections: [
+                    { title: "Projets transversaux", content: "Développement d'applications combinant expertise en bioinformatique et en finance pour des solutions innovantes en santé financière." }
+                ]
+            },
+            education: { 
+                title: "Formation & Diplômes", 
+                subtitle: "Parcours académique et certifications professionnelles.",
+                subsections: [] 
+            },
+            skills: { 
+                title: "Compétences", 
+                subtitle: "Expertises techniques et domaines de maîtrise.",
+                items: [
+                    { name: "Analyse génomique", value: 95 },
+                    { name: "Modélisation moléculaire", value: 90 },
+                    { name: "Python", value: 95 },
+                    { name: "Bash/Shell", value: 90 },
+                    { name: "Gestion de patrimoine", value: 85 },
+                    { name: "Analyse financière", value: 80 }
+                ],
+                subsections: [] 
+            },
+            projects: { 
+                title: "Projets", 
+                subtitle: "Réalisations techniques et scientifiques marquantes.",
+                subsections: [
+                    { title: "Projets open source", content: "Contributions à plusieurs projets open source dans le domaine de la bioinformatique et de l'IA financière." }
+                ] 
+            },
+            languages: { 
+                title: "Langues & Intérêts", 
+                languages: [
+                    { name: "Français", level: "Langue maternelle" },
+                    { name: "Anglais", level: "Courant - TOEIC 950" },
+                    { name: "Portugais", level: "Intermédiaire" }
+                ],
+                interests: [
+                    { name: "Recherche scientifique", icon: "microscope" },
+                    { name: "Investissements", icon: "chart-line" },
+                    { name: "Intelligence Artificielle", icon: "robot" },
+                    { name: "Lecture", icon: "book" },
+                    { name: "Randonnée", icon: "hiking" },
+                    { name: "Voyages", icon: "plane" }
+                ],
+                interestsTitle: "Centres d'intérêt"
+            },
+            contact: { 
+                title: "Contact", 
+                subtitle: "Disponible pour des collaborations en recherche, conseil ou développement.",
+                subsections: [] 
+            }
+        };
+
+        // Traductions
+        const translations = {
+            fr: {
+                "btn-discover": "Découvrir mon parcours",
+                "btn-download": "Télécharger mon CV",
+                "btn-send": "Envoyer le message"
+            },
+            en: {
+                "btn-discover": "Discover my journey",
+                "btn-download": "Download my CV",
+                "btn-send": "Send message"
+            },
+            es: {
+                "btn-discover": "Descubrir mi trayectoria",
+                "btn-download": "Descargar mi CV",
+                "btn-send": "Enviar mensaje"
+            },
+            de: {
+                "btn-discover": "Meine Reise entdecken",
+                "btn-download": "Lebenslauf herunterladen",
+                "btn-send": "Nachricht senden"
+            },
+            pt: {
+                "btn-discover": "Descobrir minha jornada",
+                "btn-download": "Baixar meu currículo",
+                "btn-send": "Enviar mensagem"
+            }
+        };
+
+        const editorFieldMapping = [
+            { id: 'edit-name', key: 'general.name' }, { id: 'edit-title', key: 'general.title' },
+            { id: 'edit-description', key: 'general.description' }, { id: 'edit-image', key: 'general.image' },
+            { id: 'edit-background', key: 'general.background' }, 
+            { id: 'edit-color-primary', key: 'general.primaryColor' }, { id: 'edit-color-biotech', key: 'general.biotechColor' },
+            { id: 'edit-color-finance', key: 'general.financeColor' }, { id: 'edit-theme', key: 'general.theme' },
+            { id: 'edit-about-title', key: 'about.title' }, { id: 'edit-about-subtitle', key: 'about.subtitle' },
+            { id: 'edit-bio-title', key: 'about.bio.title' }, { id: 'edit-bio-content', key: 'about.bio.content' },
+            { id: 'edit-finance-title', key: 'about.finance.title' }, { id: 'edit-finance-content', key: 'about.finance.content' },
+            { id: 'edit-tech-title', key: 'about.tech.title' }, { id: 'edit-tech-content', key: 'about.tech.content' },
+            { id: 'edit-exp-title', key: 'experience.title' }, { id: 'edit-exp-subtitle', key: 'experience.subtitle' },
+            { id: 'edit-ovb-date', key: 'experience.items.0.date' }, { id: 'edit-ovb-title', key: 'experience.items.0.title' },
+            { id: 'edit-ovb-company', key: 'experience.items.0.company' }, { id: 'edit-ovb-desc', key: 'experience.items.0.description' },
+            { id: 'edit-it-date', key: 'experience.items.1.date' }, { id: 'edit-it-title', key: 'experience.items.1.title' },
+            { id: 'edit-it-company', key: 'experience.items.1.company' }, { id: 'edit-it-desc', key: 'experience.items.1.description' },
+            { id: 'edit-education-title', key: 'education.title' }, { id: 'edit-education-subtitle', key: 'education.subtitle' },
+            { id: 'edit-skills-title', key: 'skills.title' }, { id: 'edit-skills-subtitle', key: 'skills.subtitle' },
+            { id: 'edit-skill-bio1-name', key: 'skills.items.0.value' }, { id: 'edit-skill-bio2-name', key: 'skills.items.1.value' },
+            { id: 'edit-skill-dev1-name', key: 'skills.items.2.value' }, { id: 'edit-skill-dev2-name', key: 'skills.items.3.value' },
+            { id: 'edit-skill-fin1-name', key: 'skills.items.4.value' }, { id: 'edit-skill-fin2-name', key: 'skills.items.5.value' },
+            { id: 'edit-projects-title', key: 'projects.title' }, { id: 'edit-projects-subtitle', key: 'projects.subtitle' },
+            { id: 'edit-contact-title', key: 'contact.title' }, { id: 'edit-contact-subtitle', key: 'contact.subtitle' },
+            { id: 'edit-languages-title', key: 'languages.title' }, { id: 'edit-interests-title', key: 'languages.interestsTitle' }
+        ];
+
+        const getNested = (obj, path) => path.split('.').reduce((acc, part) => acc && acc[part], obj);
+        const setNested = (obj, path, value) => {
+            const parts = path.split('.');
+            const last = parts.pop();
+            const parent = parts.reduce((acc, part) => acc[part] = acc[part] || {}, obj);
+            parent[last] = value;
+        };
+        
+        function applyDataToDOM() {
+            // Appliquer les couleurs
+            document.documentElement.style.setProperty('--accent', portfolioData.general.primaryColor);
+            document.documentElement.style.setProperty('--biotech', portfolioData.general.biotechColor);
+            document.documentElement.style.setProperty('--finance', portfolioData.general.financeColor);
+            
+            // Appliquer l'image de profil
+            document.getElementById('profile-image').src = portfolioData.general.image;
+            
+            // Appliquer l'image de fond
+            document.documentElement.style.setProperty('--background-image', `url('${portfolioData.general.background}')`);
+            
+            // Appliquer le thème
+            document.body.classList.toggle('dark-theme', portfolioData.general.theme === 'dark');
+            document.getElementById('theme-toggle').innerHTML = portfolioData.general.theme === 'dark' ? '<i class="fas fa-sun" aria-hidden="true"></i>' : '<i class="fas fa-moon" aria-hidden="true"></i>';
+
+            // Appliquer les traductions
+            const lang = portfolioData.general.language || 'fr';
+            document.querySelectorAll('[id^="btn-"]').forEach(el => {
+                const key = el.id;
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            // Mettre à jour les éléments avec data-key
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const value = getNested(portfolioData, el.dataset.key);
+                if (typeof value === 'string') {
+                    if (el.querySelector('.timeline-text')) {
+                         el.querySelector('.timeline-text').textContent = value;
+                    } else {
+                         el.textContent = value;
+                    }
+                }
+            });
+
+            // Mettre à jour les icônes
+            document.querySelector('.card:nth-child(1) .card-icon').innerHTML = `<i class="fas fa-${portfolioData.about.bio.icon}" aria-hidden="true"></i>`;
+            document.querySelector('.card:nth-child(2) .card-icon').innerHTML = `<i class="fas fa-${portfolioData.about.finance.icon}" aria-hidden="true"></i>`;
+            document.querySelector('.card:nth-child(3) .card-icon').innerHTML = `<i class="fas fa-${portfolioData.about.tech.icon}" aria-hidden="true"></i>`;
+
+            // Mettre à jour les compétences
+            portfolioData.skills.items.forEach((item, index) => {
+                const skillEl = document.querySelectorAll('.skill-name .skill-percent')[index];
+                if(skillEl) {
+                    skillEl.textContent = item.value + '%';
+                    const progressBar = skillEl.closest('.skill-name').nextElementSibling.querySelector('.skill-progress');
+                    if(progressBar) {
+                        progressBar.style.width = item.value + '%';
+                    }
+                }
+            });
+
+            // Mettre à jour les langues
+            const languagesContainer = document.querySelector('.languages-container');
+            if (languagesContainer) {
+                languagesContainer.innerHTML = '';
+                portfolioData.languages.languages.forEach((lang, index) => {
+                    const delay = index * 100;
+                    languagesContainer.innerHTML += `
+                        <div class="language-item" data-aos="fade-up" data-aos-delay="${delay}">
+                            <i class="fas fa-language" aria-hidden="true"></i>
+                            <h4>${lang.name}</h4>
+                            <p>${lang.level}</p>
+                            <div class="interest-actions">
+                                <button class="edit-language" title="Modifier"><i class="fas fa-edit"></i></button>
+                                <button class="delete-language" title="Supprimer"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            // Mettre à jour les intérêts
+            const interestsGrid = document.querySelector('.interests-grid');
+            if (interestsGrid) {
+                interestsGrid.innerHTML = '';
+                portfolioData.languages.interests.forEach((interest, index) => {
+                    const delay = 300 + (index * 100);
+                    interestsGrid.innerHTML += `
+                        <div class="interest-item" data-aos="fade-up" data-aos-delay="${delay}">
+                            <i class="fas fa-${interest.icon}" aria-hidden="true"></i>
+                            <h4>${interest.name}</h4>
+                            <div class="interest-actions">
+                                <button class="edit-interest" title="Modifier"><i class="fas fa-edit"></i></button>
+                                <button class="delete-interest" title="Supprimer"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            // Mettre à jour les sous-sections
+            ['about', 'experience', 'projects'].forEach(section => {
+                const container = document.getElementById(section);
+                if (container) {
+                    const subsections = portfolioData[section].subsections || [];
+                    
+                    // Supprimer les sous-sections existantes (sauf le formulaire)
+                    container.querySelectorAll('.sub-section').forEach(el => {
+                        if (!el.closest('.new-subsection-form')) {
+                            el.remove();
+                        }
+                    });
+                    
+                    // Ajouter les sous-sections
+                    subsections.forEach((subsection, index) => {
+                        const subsectionEl = document.createElement('div');
+                        subsectionEl.className = 'sub-section';
+                        subsectionEl.dataset.aos = 'fade-up';
+                        subsectionEl.dataset.aosDelay = 400 + (index * 100);
+                        subsectionEl.innerHTML = `
+                            <div class="subsection-actions">
+                                <button class="subsection-btn edit-subsection" title="Modifier">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="subsection-btn delete-subsection" title="Supprimer">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            <h3>${subsection.title}</h3>
+                            <p>${subsection.content}</p>
+                        `;
+                        
+                        // Insérer avant le bouton d'ajout
+                        const addBtn = container.querySelector('.add-subsection-btn');
+                        if (addBtn) {
+                            addBtn.parentNode.insertBefore(subsectionEl, addBtn);
+                        } else {
+                            container.appendChild(subsectionEl);
+                        }
+                    });
+                }
+            });
+
+            // Re-décorer les éléments éditables
+            decorateEditables();
+            AOS.refresh();
+        }
+
+        function loadDataIntoEditor() {
+            editorFieldMapping.forEach(({ id, key }) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    const value = getNested(portfolioData, key);
+                    if (value !== undefined) {
+                        el.value = value;
+                    }
+                }
+            });
+            
+            // Initialiser les sélecteurs d'icônes
+            ['bio', 'finance', 'tech'].forEach((type, index) => {
+                const selector = document.getElementById(`${type}-icon-selector`);
+                const icon = getNested(portfolioData, `about.${type}.icon`);
+                if(selector) {
+                    selector.querySelectorAll('.icon-option').forEach(option => {
+                        if(option.dataset.icon === icon) {
+                            option.classList.add('selected');
+                        } else {
+                            option.classList.remove('selected');
+                        }
+                    });
+                }
+            });
+        }
+        
+        function saveState() {
+            localStorage.setItem(LS_KEY, JSON.stringify(portfolioData));
+        }
+
+        function decorateEditables() {
+            document.querySelectorAll('.editable').forEach(el => {
+                if (!el.querySelector('.edit-icon')) {
+                    const editIcon = document.createElement('div');
+                    editIcon.className = 'edit-icon';
+                    editIcon.innerHTML = '<i class="fas fa-pencil-alt" aria-hidden="true"></i>';
+                    el.appendChild(editIcon);
+                }
+            });
+        }
+
+        function setupEventListeners() {
+            // --- Top Controls ---
+            document.getElementById('theme-toggle').addEventListener('click', () => {
+                portfolioData.general.theme = portfolioData.general.theme === 'light' ? 'dark' : 'light';
+                applyDataToDOM(); saveState();
+            });
+            
+            document.getElementById('translate-btn').addEventListener('click', function() {
+                // Créer le widget Google Translate
+                if (!document.getElementById('google_translate_element')) {
+                    const div = document.createElement('div');
+                    div.id = 'google_translate_element';
+                    document.body.appendChild(div);
+                    
+                    // Charger le script Google Translate
+                    const script = document.createElement('script');
+                    script.src = '//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+                    document.head.appendChild(script);
+                    
+                    window.googleTranslateElementInit = function() {
+                        new google.translate.TranslateElement({
+                            pageLanguage: 'fr',
+                            includedLanguages: 'en,es,de,pt',
+                            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+                        }, 'google_translate_element');
+                    };
+                } else {
+                    // Afficher ou cacher le sélecteur
+                    const select = document.querySelector('.goog-te-combo');
+                    if (select) {
+                        select.style.display = select.style.display === 'none' ? 'block' : 'none';
+                    }
+                }
+            });
+            
+            document.getElementById('edit-mode-toggle').addEventListener('click', () => {
+                document.body.classList.toggle('edit-mode');
+                // Activer l'édition des pourcentages
+                if(document.body.classList.contains('edit-mode')) {
+                    document.querySelectorAll('.skill-percent').forEach(el => {
+                        el.style.display = 'none';
+                        const input = el.nextElementSibling;
+                        if(input && input.classList.contains('skill-percent-input')) {
+                            input.style.display = 'block';
+                            input.value = parseInt(el.textContent);
+                        }
+                    });
+                } else {
+                    document.querySelectorAll('.skill-percent').forEach(el => {
+                        el.style.display = 'block';
+                        const input = el.nextElementSibling;
+                        if(input && input.classList.contains('skill-percent-input')) {
+                            input.style.display = 'none';
+                            const value = parseInt(input.value);
+                            el.textContent = value + '%';
+                            const progressBar = el.closest('.skill-name').nextElementSibling.querySelector('.skill-progress');
+                            if(progressBar) {
+                                progressBar.style.width = value + '%';
+                            }
+                        }
+                    });
+                }
+            });
+            
+            document.getElementById('save-btn').addEventListener('click', () => {
+                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(portfolioData));
+                const a = document.createElement('a');
+                a.href = dataStr; a.download = "portfolio-config.json"; a.click();
+            });
+            document.getElementById('load-btn').addEventListener('click', () => {
+                const input = document.createElement('input');
+                input.type = 'file'; input.accept = '.json';
+                input.onchange = e => {
+                    const file = e.target.files[0]; if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = event => {
+                        try {
+                            const loadedData = JSON.parse(event.target.result);
+                            if(confirm("Charger cette configuration écrasera les modifications actuelles. Continuer?")) {
+                                portfolioData = loadedData;
+                                applyDataToDOM(); loadDataIntoEditor(); saveState();
+                                alert('Configuration chargée !');
+                            }
+                        } catch (err) { alert('Erreur: Fichier invalide.'); }
+                    };
+                    reader.readAsText(file);
+                };
+                input.click();
+            });
+            document.getElementById('export-btn').addEventListener('click', () => {
+                const clone = document.documentElement.cloneNode(true);
+                clone.querySelectorAll('.top-controls, .editor-toggle, .editor-panel, .edit-section-btn, .edit-icon, script[src*="aos.js"] + script').forEach(el => el.remove());
+                clone.body.classList.remove('edit-mode');
+                clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+                clone.querySelectorAll('.aos-init.aos-animate').forEach(el => el.classList.remove('aos-init', 'aos-animate'));
+                const html = `<!DOCTYPE html>${clone.outerHTML}`;
+                const a = document.createElement('a');
+                a.href = 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
+                a.download = 'portfolio.html';
+                a.click();
+            });
+            document.getElementById('print-btn').addEventListener('click', () => window.print());
+            document.getElementById('confidentiality-toggle').addEventListener('click', () => {
+                document.querySelectorAll('.confidential').forEach(el => el.classList.toggle('revealed'));
+            });
+            
+            // Export PDF
+            document.getElementById('export-pdf-btn').addEventListener('click', () => {
+                const element = document.getElementById('main-content');
+                const opt = {
+                    margin: 1,
+                    filename: 'portfolio-alexandre-gomes.pdf',
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2 },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+                
+                html2pdf().set(opt).from(element).save();
+            });
+            
+            // Télécharger le CV
+            document.getElementById('download-pdf').addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('export-pdf-btn').click();
+            });
+
+            // --- Editor Panel ---
+            document.getElementById('editor-toggle').addEventListener('click', () => document.getElementById('editor-panel').classList.add('active'));
+            document.getElementById('close-editor').addEventListener('click', () => document.getElementById('editor-panel').classList.remove('active'));
+            document.querySelectorAll('.editor-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelector('.editor-tab.active')?.classList.remove('active');
+                    this.classList.add('active');
+                    document.querySelector('.tab-pane.active')?.classList.remove('active');
+                    document.getElementById(`tab-${this.dataset.tab}`)?.classList.add('active');
+                });
+            });
+            document.getElementById('apply-changes').addEventListener('click', () => {
+                editorFieldMapping.forEach(({ id, key }) => {
+                    const el = document.getElementById(id);
+                    if (el) setNested(portfolioData, key, el.value);
+                });
+                
+                // Sauvegarder les icônes sélectionnées
+                ['bio', 'finance', 'tech'].forEach(type => {
+                    const selector = document.getElementById(`${type}-icon-selector`);
+                    if(selector) {
+                        const selected = selector.querySelector('.icon-option.selected');
+                        if(selected) {
+                            setNested(portfolioData, `about.${type}.icon`, selected.dataset.icon);
+                        }
+                    }
+                });
+                
+                applyDataToDOM(); saveState();
+                alert('Modifications appliquées et sauvegardées!');
+            });
+            document.getElementById('reset-btn').addEventListener('click', () => {
+                if (confirm('Êtes-vous sûr de vouloir réinitialiser toutes les données?')) {
+                    localStorage.removeItem(LS_KEY);
+                    window.location.reload();
+                }
+            });
+
+            // Sélecteurs d'icônes
+            document.querySelectorAll('.icon-selector .icon-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    this.closest('.icon-selector').querySelectorAll('.icon-option').forEach(el => el.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+
+            // Boutons d'édition de section
+            document.querySelectorAll('.edit-section-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.getElementById('editor-panel').classList.add('active');
+                    const section = this.dataset.section;
+                    
+                    // Activer le bon onglet
+                    document.querySelector('.editor-tab.active')?.classList.remove('active');
+                    document.querySelector(`.editor-tab[data-tab="${section}"]`).classList.add('active');
+                    
+                    document.querySelector('.tab-pane.active')?.classList.remove('active');
+                    document.getElementById(`tab-${section}`).classList.add('active');
+                });
+            });
+
+            // --- Live Editing ---
+            document.body.addEventListener('click', e => {
+                if (document.body.classList.contains('edit-mode')) {
+                    const target = e.target.closest('.editable');
+                    if (target) {
+                        target.contentEditable = true;
+                        target.focus();
+                    }
+                }
+            });
+            document.body.addEventListener('focusout', e => {
+                const target = e.target.closest('.editable');
+                if (target && target.isContentEditable) {
+                    target.contentEditable = false;
+                    const key = target.dataset.key;
+                    if (key) {
+                        setNested(portfolioData, key, target.textContent);
+                        saveState();
+                        loadDataIntoEditor(); // Sync editor with live changes
+                    }
+                }
+            });
+
+            // --- Ajout d'expérience ---
+            document.getElementById('add-experience-btn').addEventListener('click', function() {
+                document.getElementById('new-experience-form').style.display = 'block';
+                this.style.display = 'none';
+            });
+            
+            document.getElementById('cancel-new-experience').addEventListener('click', function() {
+                document.getElementById('new-experience-form').style.display = 'none';
+                document.getElementById('add-experience-btn').style.display = 'flex';
+            });
+            
+            document.getElementById('save-new-experience').addEventListener('click', function() {
+                const newExperience = {
+                    date: document.getElementById('new-exp-date').value,
+                    title: document.getElementById('new-exp-title').value,
+                    company: document.getElementById('new-exp-company').value,
+                    description: document.getElementById('new-exp-description').value
+                };
+                
+                portfolioData.experience.items.push(newExperience);
+                saveState();
+                applyDataToDOM();
+                
+                document.getElementById('new-experience-form').style.display = 'none';
+                document.getElementById('add-experience-btn').style.display = 'flex';
+                alert('Nouvelle expérience ajoutée !');
+            });
+
+            // --- Ajout de sous-section ---
+            document.getElementById('add-subsection-about').addEventListener('click', function() {
+                document.getElementById('new-subsection-form-about').style.display = 'block';
+            });
+            
+            document.getElementById('cancel-new-subsection').addEventListener('click', function() {
+                document.getElementById('new-subsection-form-about').style.display = 'none';
+            });
+            
+            document.getElementById('save-new-subsection').addEventListener('click', function() {
+                const newSubsection = {
+                    title: document.getElementById('new-subsection-title').value,
+                    content: document.getElementById('new-subsection-content').value
+                };
+                
+                portfolioData.about.subsections.push(newSubsection);
+                saveState();
+                applyDataToDOM();
+                
+                document.getElementById('new-subsection-form-about').style.display = 'none';
+                alert('Nouvelle sous-section ajoutée !');
+            });
+
+            // --- Ajout d'intérêt ---
+            document.getElementById('add-interest').addEventListener('click', function() {
+                const newInterest = document.getElementById('new-interest').value.trim();
+                if (newInterest) {
+                    portfolioData.languages.interests.push({
+                        name: newInterest,
+                        icon: 'star'
+                    });
+                    saveState();
+                    applyDataToDOM();
+                    document.getElementById('new-interest').value = '';
+                    alert('Nouvel intérêt ajouté !');
+                }
+            });
+
+            // --- Other functionalities ---
+            document.getElementById('contact-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                document.getElementById('success-message').classList.add('is-visible');
+                setTimeout(() => document.getElementById('success-message').classList.remove('is-visible'), 5000);
+                this.reset();
+            });
+            
+            let activeFilter = 'all';
+            const projectCards = document.querySelectorAll('.project-card');
+            const projectSearchInput = document.getElementById('project-search');
+            
+            const updateProjects = () => {
+                const query = projectSearchInput.value.toLowerCase().trim();
+                projectCards.forEach(card => {
+                    const text = card.textContent.toLowerCase();
+                    const tags = card.dataset.tags.split(' ');
+                    const matchesQuery = !query || text.includes(query);
+                    const matchesFilter = activeFilter === 'all' || tags.includes(activeFilter);
+                    card.style.display = matchesQuery && matchesFilter ? 'block' : 'none';
+                });
+            };
+
+            projectSearchInput.addEventListener('input', updateProjects);
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', function() {
+                document.querySelector('.filter-btn.active').classList.remove('active');
+                this.classList.add('active');
+                activeFilter = this.dataset.filter;
+                updateProjects();
+            }));
+        }
+
+        function init() {
+            try {
+                const savedData = localStorage.getItem(LS_KEY);
+                portfolioData = savedData ? JSON.parse(savedData) : JSON.parse(JSON.stringify(defaultPortfolioData));
+            } catch (e) {
+                portfolioData = JSON.parse(JSON.stringify(defaultPortfolioData));
+            }
+
+            AOS.init({ duration: 800, once: true });
+            
+            applyDataToDOM();
+            loadDataIntoEditor();
+            setupEventListeners();
+
+            window.addEventListener('scroll', () => {
+                const scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
+                document.getElementById('progress-bar').style.width = `${(window.scrollY / scrollTotal) * 100}%`;
+                
+                let current = 'hero';
+                document.querySelectorAll('section[id]').forEach(section => {
+                    if (window.pageYOffset >= section.offsetTop - 150) { current = section.id; }
+                });
+                document.querySelectorAll('.floating-nav a').forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href').substring(1) === current);
+                });
+            }, { passive: true });
+        }
+
+        init();
+    });
+    </script>
+</body>
+</html>
